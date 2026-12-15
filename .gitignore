@@ -1,0 +1,21 @@
+# Local build output and device captures
+/build/
+/dist/
+/logs/
+/work/
+
+# Samsung firmware and reverse-engineering inputs
+/SystemUI.apk
+/AlwaysOnDisplay_*.apk
+/ZFlip7/
+/Zflip5OneUI8.5/
+*.apk
+*.apks
+*.aab
+*:Zone.Identifier
+
+# Local SDKs, downloaded dependencies, and signing credentials
+/tools/
+*.jks
+*.keystore
+*.base64

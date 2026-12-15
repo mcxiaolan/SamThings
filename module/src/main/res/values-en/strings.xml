@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">SamThings</string>
+    <string name="xposed_description">Samsung utilities with shortcuts to ServiceMode and Samsung Health Monitor, plus cover AOD wallpaper enhancements.</string>
+    <string name="app_subtitle">Samsung utilities and cover AOD wallpaper settings</string>
+    <string name="title_quick_tools">Quick tools</string>
+    <string name="servicemode_title">Open ServiceMode</string>
+    <string name="servicemode_desc">Open Samsung ServiceMode.</string>
+    <string name="servicemode_waiting_root">Opening ServiceMode…</string>
+    <string name="servicemode_success">ServiceMode launch command executed</string>
+    <string name="servicemode_failed">Could not open ServiceMode.</string>
+    <string name="health_monitor_title">Samsung Health Monitor</string>
+    <string name="health_monitor_desc">Open the Health Monitor main screen.</string>
+    <string name="health_monitor_unavailable">Samsung Health Monitor was not found. Install or enable the app first.</string>
+    <string name="action_open">Open</string>
+    <string name="cover_app_title">Open an app on the cover screen</string>
+    <string name="cover_app_desc">Choose an app to open on the cover screen.</string>
+    <string name="cover_app_picker_title">Choose an app for the cover screen</string>
+    <string name="cover_app_search_hint">Search apps</string>
+    <string name="cover_app_loading">Loading apps…</string>
+    <string name="cover_app_no_matches">No matching apps.</string>
+    <string name="cover_app_none">No launchable apps were found.</string>
+    <string name="cover_app_waiting_root">Opening app…</string>
+    <string name="cover_app_started">App opened on the cover screen</string>
+    <string name="cover_app_failed">Could not open the app.</string>
+    <string name="cover_app_exit_title">Return to single-screen mode</string>
+    <string name="cover_app_exit_desc">Turn off the cover display and restore the mode for the current fold state.</string>
+    <string name="cover_app_exit_confirm">The app on the cover screen will stop displaying and the device will return to its normal single-screen mode.</string>
+    <string name="cover_app_exit_waiting">Restoring single-screen mode…</string>
+    <string name="cover_app_exit_done">Single-screen mode restored</string>
+    <string name="cover_app_exit_failed">Could not restore single-screen mode.</string>
+    <string name="cover_touch_off_title">Disable cover touch</string>
+    <string name="cover_touch_off_desc">Disable cover touch in dual-display mode. Touch is restored when returning to single-display mode.</string>
+    <string name="cover_touch_waiting">Changing cover touch…</string>
+    <string name="cover_touch_off_done">Cover touch disabled</string>
+    <string name="cover_touch_on_done">Cover touch restored</string>
+    <string name="cover_touch_failed">Could not change cover touch.</string>
+    <string name="restart_button">Restart System UI and AOD</string>
+    <string name="restart_title">Restart system components?</string>
+    <string name="restart_message">Always On Display will stop while System UI restarts. The system will relaunch AOD.</string>
+    <string name="restart_waiting_root">Restarting System UI and AOD…</string>
+    <string name="restart_success">Restart command executed</string>
+    <string name="restart_failed">Could not restart system components.</string>
+
+    <!-- Titles -->
+    <string name="title_status">Compatibility</string>
+    <string name="title_device">Device</string>
+    <string name="title_about">About</string>
+    <string name="title_wallpaper_options">Wallpaper</string>
+
+    <string name="show_cover_media_title">Show cover media controls</string>
+    <string name="show_cover_media_desc">Wake the cover screen and expand media controls during playback.</string>
+    <string name="keep_wallpaper_bright">Keep wallpaper undimmed</string>
+    <string name="keep_wallpaper_bright_desc">Disable the regular dimming overlay without disabling periodic dimming.</string>
+    <string name="periodic_dim">Periodic wallpaper blackout</string>
+    <string name="periodic_dim_desc">While the display is off, requests a roughly 2-second black overlay on only the cover AOD wallpaper at the selected interval. Turning the display on cancels the current countdown; after the next screen-off, a full interval starts again. The system controls AOD refresh, so the effect may be delayed or not visible. The clock and other content are not intentionally changed.</string>
+    <string name="dim_interval_title">Blackout interval (seconds)</string>
+    <string name="dim_interval_value">Wallpaper blackout every %1$d seconds</string>
+    <string name="dim_interval_error">Enter a value from 1 to 86400 seconds</string>
+
+    <!-- Baseline status -->
+    <string name="baseline_match">Baseline match</string>
+    <string name="baseline_diff">Different environment</string>
+
+    <!-- Device info -->
+    <string name="label_model">Model</string>
+    <string name="label_android">Android version</string>
+    <string name="label_oneui">One UI version</string>
+    <string name="label_aod">Always On Display version</string>
+    <string name="label_cover">Cover display</string>
+    <string name="value_yes">Supported</string>
+    <string name="value_no">Not supported</string>
+
+    <!-- Compatibility hints -->
+    <string name="compat_baseline_ok">This device matches a configured compatibility target; this does not confirm the module is active or tested on this model.</string>
+    <string name="compat_baseline_diff">This device differs from its compatibility target; the module may not work:</string>
+    <string name="compat_dev_model">· Model is not %1$s</string>
+    <string name="compat_dev_sdk">· Android API is not %1$s</string>
+    <string name="compat_dev_oneui">· One UI version is not %1$s</string>
+    <string name="compat_dev_aod">· Always On Display version is not %1$s</string>
+    <string name="compat_hint_generic">The module hooks private internals of Samsung Always On Display, which may change between releases. If it does not work, please report your model and versions.</string>
+
+    <!-- About -->
+    <string name="about_version">Module version %1$s</string>
+    <string name="about_baseline">Verified on: %1$s / Android API %2$s / One UI %3$s / AOD %4$s</string>
+    <string name="about_scope">Scope: com.android.systemui, com.samsung.android.app.aodservice</string>
+</resources>
