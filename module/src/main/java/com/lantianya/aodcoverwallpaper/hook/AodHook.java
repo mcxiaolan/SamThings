@@ -94,6 +94,8 @@ public final class AodHook extends XposedModule {
             "com.samsung.android.app.aodservice.plugin.PluginAODImpl";
     private static final String CLS_SUB_UI_WINDOW_CONTROLLER =
             "com.samsung.android.app.subui.ui.controller.SubUiWindowController";
+    private static final String CLS_SUB_UI_WINDOW_UTIL =
+            "com.samsung.android.app.subui.ui.util.SubUiWindowUtil";
     private static final String CLS_SUBROOM_STATE_LISTENER =
             "com.samsung.android.app.sublauncher.presentation.plugin.component.listener."
                     + "SubLauncherSubRoomStateListener";
@@ -166,6 +168,7 @@ public final class AodHook extends XposedModule {
         hookWindowFlag(cl);
         hookBackdrop(cl);
         if (PKG_AOD.equals(pkg)) {
+            hookCoverWindowPolicy(cl);
             hookAdaptiveSubUiWindowFlag(load(CLS_SUB_UI_WINDOW_CONTROLLER, cl));
             hookAodClassLoader(cl);
         }
@@ -857,6 +860,29 @@ public final class AodHook extends XposedModule {
             }
             if (installed) {
                 adaptiveWindowFlagHooks.add(candidate);
+            }
+        }
+    }
+
+    /**
+     * One UI 8.5 的 SubUI 使用独立的 sub_ui_show_wallpaper 状态。
+     * AOD 设置页仍然写入 aod_show_cover_screen_wallpaper，两个状态在国行版本中
+     * 不会同步，导致窗口在设置已开启时仍被判定为黑色壁纸。
+     */
+    private void hookCoverWindowPolicy(ClassLoader cl) {
+        Class<?> utilClass = load(CLS_SUB_UI_WINDOW_UTIL, cl);
+        if (utilClass != null) {
+            for (Method method : utilClass.getDeclaredMethods()) {
+                if (!"d".equals(method.getName())
+                        || method.getParameterCount() != 1
+                        || method.getParameterTypes()[0] != boolean.class
+                        || method.getReturnType() != boolean.class) {
+                    continue;
+                }
+                install(method, "aod:subui-show-wallpaper", chain -> {
+                    Object result = chain.proceed();
+                    return isCoverWallpaperEnabled() ? Boolean.TRUE : result;
+                });
             }
         }
     }
