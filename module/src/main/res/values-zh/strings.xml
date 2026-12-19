@@ -29,6 +29,15 @@
     <string name="cover_app_exit_waiting">正在恢复单屏模式…</string>
     <string name="cover_app_exit_done">已恢复单屏模式</string>
     <string name="cover_app_exit_failed">无法恢复单屏显示。</string>
+    <string name="cover_rotation_title">外屏显示方向</string>
+    <string name="cover_rotation_auto">跟随手机自动旋转</string>
+    <string name="cover_rotation_0">0°（默认方向）</string>
+    <string name="cover_rotation_90">90°</string>
+    <string name="cover_rotation_180">180°（上下翻转）</string>
+    <string name="cover_rotation_270">270°</string>
+    <string name="cover_rotation_waiting">正在更改外屏方向…</string>
+    <string name="cover_rotation_applied">外屏显示方向已更新</string>
+    <string name="cover_rotation_failed">无法更改外屏方向，请检查超级用户权限及外屏是否可用。</string>
     <string name="cover_touch_off_title">关闭外屏触控</string>
     <string name="cover_touch_off_desc">在双屏模式下关闭外屏触控，恢复单屏时自动开启。</string>
     <string name="cover_touch_waiting">正在更改外屏触控…</string>

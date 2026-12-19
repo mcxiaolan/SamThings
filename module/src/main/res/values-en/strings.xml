@@ -30,6 +30,15 @@
     <string name="cover_app_exit_waiting">Restoring single-screen mode…</string>
     <string name="cover_app_exit_done">Single-screen mode restored</string>
     <string name="cover_app_exit_failed">Could not restore single-screen mode.</string>
+    <string name="cover_rotation_title">Cover screen orientation</string>
+    <string name="cover_rotation_auto">Auto rotate with the phone</string>
+    <string name="cover_rotation_0">0° (natural orientation)</string>
+    <string name="cover_rotation_90">90°</string>
+    <string name="cover_rotation_180">180° (upside down)</string>
+    <string name="cover_rotation_270">270°</string>
+    <string name="cover_rotation_waiting">Changing cover screen orientation…</string>
+    <string name="cover_rotation_applied">Cover screen orientation updated</string>
+    <string name="cover_rotation_failed">Could not change cover screen orientation. Check root access and cover display availability.</string>
     <string name="cover_touch_off_title">Disable cover touch</string>
     <string name="cover_touch_off_desc">Disable cover touch in dual-display mode. Touch is restored when returning to single-display mode.</string>
     <string name="cover_touch_waiting">Changing cover touch…</string>

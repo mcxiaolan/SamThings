@@ -40,6 +40,7 @@ import android.widget.Toast;
 
 import com.lantianya.samthings.R;
 import com.lantianya.aodcoverwallpaper.compat.Compat;
+import com.lantianya.aodcoverwallpaper.settings.CoverRotation;
 import com.lantianya.aodcoverwallpaper.settings.ModuleSettings;
 
 import java.io.IOException;
@@ -75,6 +76,7 @@ public final class SettingsActivity extends Activity {
     private TextView pageTitle;
     private boolean hasResumedOnce;
     private SharedPreferences modulePreferences;
+    private boolean coverRotationUpdating;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -247,6 +249,8 @@ public final class SettingsActivity extends Activity {
                 view -> openHealthMonitor()));
         card.addView(actionRow(R.string.cover_app_title, R.string.cover_app_desc,
                 view -> showCoverAppPicker()));
+        card.addView(actionRow(R.string.cover_rotation_title, coverRotationSummary(),
+                view -> showCoverRotationPicker()));
         addSettingsSwitch(card, R.string.cover_touch_off_title,
                 R.string.cover_touch_off_desc,
                 modulePreferences.getBoolean(ModuleSettings.KEY_COVER_TOUCH_OFF, false),
@@ -260,6 +264,58 @@ public final class SettingsActivity extends Activity {
         card.addView(actionRow(R.string.restart_button, R.string.restart_message,
                 view -> confirmRestart()));
         return card;
+    }
+
+    private int coverRotationSummary() {
+        int rotation = CoverRotation.normalize(modulePreferences.getInt(
+                ModuleSettings.KEY_COVER_ROTATION, CoverRotation.AUTO));
+        return coverRotationLabels()[rotation - CoverRotation.AUTO];
+    }
+
+    private int[] coverRotationLabels() {
+        return new int[] {
+                R.string.cover_rotation_auto,
+                R.string.cover_rotation_0,
+                R.string.cover_rotation_90,
+                R.string.cover_rotation_180,
+                R.string.cover_rotation_270
+        };
+    }
+
+    private void showCoverRotationPicker() {
+        if (coverRotationUpdating) {
+            return;
+        }
+        int[] labels = coverRotationLabels();
+        String[] options = new String[labels.length];
+        for (int index = 0; index < labels.length; index++) {
+            options[index] = getString(labels[index]);
+        }
+        int storedRotation = CoverRotation.normalize(modulePreferences.getInt(
+                ModuleSettings.KEY_COVER_ROTATION, CoverRotation.AUTO));
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.cover_rotation_title)
+                .setSingleChoiceItems(options, storedRotation - CoverRotation.AUTO,
+                        (dialog, which) -> {
+                            dialog.dismiss();
+                            applyCoverRotation(which + CoverRotation.AUTO);
+                        })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void applyCoverRotation(int mode) {
+        coverRotationUpdating = true;
+        runRootCommand(CoverRotation.command(mode),
+                R.string.cover_rotation_waiting, R.string.cover_rotation_applied,
+                R.string.cover_rotation_failed, success -> {
+                    coverRotationUpdating = false;
+                    if (success) {
+                        modulePreferences.edit().putInt(
+                                ModuleSettings.KEY_COVER_ROTATION, mode).apply();
+                        refreshSettingsPage();
+                    }
+                });
     }
 
     private void showCoverAppPicker() {

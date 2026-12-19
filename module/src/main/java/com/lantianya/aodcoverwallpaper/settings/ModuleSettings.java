@@ -15,6 +15,7 @@ public final class ModuleSettings {
     public static final String KEY_DIM_INTERVAL_SECONDS = "dim_interval_seconds";
     public static final String KEY_SHOW_COVER_MEDIA = "show_cover_media";
     public static final String KEY_COVER_TOUCH_OFF = "cover_touch_off";
+    public static final String KEY_COVER_ROTATION = "cover_rotation";
     public static final String EXTRA_KEEP_WALLPAPER_BRIGHT = "keep_wallpaper_bright";
     public static final String EXTRA_PERIODIC_DIM = "periodic_dim";
     public static final String EXTRA_DIM_INTERVAL_SECONDS = "dim_interval_seconds";
