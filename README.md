@@ -37,7 +37,7 @@ LSPosed 作用域需要包含：
 
 ## GitHub Actions 构建
 
-`.github/workflows/build.yml` 会在 push、Pull Request 和手动运行时构建 APK，并将 `SamThings.apk` 保存为 14 天有效的 Actions Artifact。工作流使用 JDK 17、Android SDK 34、Build Tools 34 和 libxposed API 102。
+`.github/workflows/build.yml` 会在 push、Pull Request 和手动运行时构建 APK，并将 `SamThings.apk` 保存为 14 天有效的 Actions Artifact。推送 `v` 开头的版本标签（例如 `v1.2.3`）时，构建成功后还会自动创建对应的 GitHub Release 并附上 APK；重新运行同一标签的工作流会替换 Release 中的 APK。工作流使用 JDK 17、Android SDK 34、Build Tools 34 和 libxposed API 102。
 
 没有签名 Secrets 时，工作流生成临时自签名证书。Fork 仓库无法读取上游 Secrets，因此也会使用临时证书构建。临时证书签名的 APK 适合测试，不能保证后续不同证书签名的版本可直接覆盖安装。
 

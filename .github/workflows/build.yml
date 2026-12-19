@@ -2,11 +2,15 @@ name: Build APK
 
 on:
   push:
+    branches:
+      - '**'
+    tags:
+      - 'v*'
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -93,3 +97,18 @@ jobs:
           path: build/SamThings.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" build/SamThings.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" build/SamThings.apk \
+              --title "$GITHUB_REF_NAME" \
+              --generate-notes
+          fi
